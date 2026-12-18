@@ -1,1 +1,56 @@
-doc
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <title>Million Dollar Body</title>
+  <meta name="description" content="Daily calorie, water and activity tracker with report cards, rewards and a monthly cheat day.">
+  <meta name="theme-color" content="#0f7a43">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MD Body">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar" id="topbar">
+      <div class="brand"><span class="brand-mark">$</span><span id="topbar-title">Million Dollar Body</span></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-action="save-progress" aria-label="Save progress" title="Save progress">💾</button>
+        <button class="icon-btn" data-action="open-settings" aria-label="Settings" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="today" class="active"><span>🏠</span>Today</button>
+      <button data-tab="food"><span>🍎</span>Food</button>
+      <button data-tab="move"><span>👟</span>Move</button>
+      <button data-tab="rewards"><span>🎁</span>Rewards</button>
+      <button data-tab="reports"><span>📊</span>Reports</button>
+    </nav>
+  </div>
+
+  <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+  <section id="sheet" class="sheet" hidden aria-modal="true" role="dialog"></section>
+
+  <div id="report-overlay" class="report-overlay" hidden>
+    <div class="report-toolbar no-print">
+      <button class="btn ghost" data-action="close-report">✕ Close</button>
+      <button class="btn primary" data-action="print-report">🖨️ Print / Save</button>
+    </div>
+    <div id="report-doc" class="report-doc"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <div class="rotate-notice"><div>📱<p>Turn your phone upright to use Million Dollar Body.</p></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
